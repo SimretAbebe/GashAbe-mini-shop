@@ -7,6 +7,7 @@ from .views import (
     SaleViewSet,
     MarketPriceObservationViewSet,
     PriceSuggestionViewSet,
+    DashboardSummaryView,
 )
 
 router = DefaultRouter()
@@ -18,5 +19,6 @@ router.register(r'market-prices', MarketPriceObservationViewSet, basename='marke
 router.register(r'price-suggestions', PriceSuggestionViewSet, basename='price-suggestion')
 
 urlpatterns = [
+    path('dashboard/summary/', DashboardSummaryView.as_view(), name='dashboard-summary'),
     path('', include(router.urls)),
 ]

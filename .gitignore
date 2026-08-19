@@ -11,10 +11,15 @@ db.sqlite3
 /media
 /staticfiles
 
-# Node/React
+# Node / React / Frontend
 node_modules/
+**/node_modules/
 dist/
+**/dist/
 build/
+**/build/
+.vite-temp/
 
-# OS
+# OS & Environment
 .DS_Store
+Thumbs.db
