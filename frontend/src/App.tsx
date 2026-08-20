@@ -3,11 +3,13 @@ import { login, logout, isAuthenticated } from './lib/api';
 import { Home } from './pages/Home';
 import { ItemsPage } from './pages/Items';
 import { SalesPage } from './pages/Sales';
+import { PurchasesPage } from './pages/Purchases';
+import { MarketPricesPage } from './pages/MarketPrices';
 import { Store, LogOut, Loader2 } from 'lucide-react';
 
 export function App() {
   const [authed, setAuthed] = useState<boolean>(false);
-  const [activeTab, setActiveTab] = useState<'home' | 'sales' | 'items'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'sales' | 'purchases' | 'market-prices' | 'items'>('home');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
@@ -123,10 +125,10 @@ export function App() {
       {/* Main Container */}
       <main className="max-w-4xl mx-auto px-4 pt-5">
         {/* Navigation Tabs */}
-        <div className="flex bg-white border border-gray-200 p-1 rounded-lg mb-6 shadow-2xs">
+        <div className="grid grid-cols-2 sm:grid-cols-5 bg-white border border-gray-200 p-1 rounded-lg mb-6 shadow-2xs gap-1">
           <button
             onClick={() => setActiveTab('home')}
-            className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer text-center ${
+            className={`py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer text-center ${
               activeTab === 'home'
                 ? 'bg-black text-white'
                 : 'text-gray-600 hover:text-gray-900'
@@ -136,7 +138,7 @@ export function App() {
           </button>
           <button
             onClick={() => setActiveTab('sales')}
-            className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer text-center ${
+            className={`py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer text-center ${
               activeTab === 'sales'
                 ? 'bg-black text-white'
                 : 'text-gray-600 hover:text-gray-900'
@@ -145,8 +147,28 @@ export function App() {
             Today's sales
           </button>
           <button
+            onClick={() => setActiveTab('purchases')}
+            className={`py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer text-center ${
+              activeTab === 'purchases'
+                ? 'bg-black text-white'
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Purchases
+          </button>
+          <button
+            onClick={() => setActiveTab('market-prices')}
+            className={`py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer text-center ${
+              activeTab === 'market-prices'
+                ? 'bg-black text-white'
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Market prices
+          </button>
+          <button
             onClick={() => setActiveTab('items')}
-            className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer text-center ${
+            className={`col-span-2 sm:col-span-1 py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer text-center ${
               activeTab === 'items'
                 ? 'bg-black text-white'
                 : 'text-gray-600 hover:text-gray-900'
@@ -157,8 +179,10 @@ export function App() {
         </div>
 
         {/* Tab Views */}
-        {activeTab === 'home' && <Home onNavigate={(page) => setActiveTab(page)} />}
+        {activeTab === 'home' && <Home onNavigate={(page) => setActiveTab(page as any)} />}
         {activeTab === 'sales' && <SalesPage />}
+        {activeTab === 'purchases' && <PurchasesPage />}
+        {activeTab === 'market-prices' && <MarketPricesPage />}
         {activeTab === 'items' && <ItemsPage />}
       </main>
     </div>
@@ -166,3 +190,4 @@ export function App() {
 }
 
 export default App;
+

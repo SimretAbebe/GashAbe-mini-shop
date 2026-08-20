@@ -1,6 +1,6 @@
 import axios from 'axios';
 import type { InternalAxiosRequestConfig } from 'axios';
-import type { Item, Sale, Shop, AuthTokens, DashboardSummary } from '../types/models';
+import type { Item, Sale, Shop, AuthTokens, DashboardSummary, Purchase, MarketPriceObservation } from '../types/models';
 
 const API_BASE_URL = 'http://localhost:8000/api';
 
@@ -55,6 +55,38 @@ export const createItem = async (itemData: Omit<Item, 'id' | 'created_at' | 'las
   return response.data;
 };
 
+// Purchase API calls
+export const getPurchases = async (): Promise<Purchase[]> => {
+  const response = await api.get<Purchase[]>('/purchases/');
+  return response.data;
+};
+
+export const createPurchase = async (purchaseData: {
+  item: number;
+  quantity: number;
+  cost_price: string;
+  distributor_name?: string;
+}): Promise<Purchase> => {
+  const response = await api.post<Purchase>('/purchases/', purchaseData);
+  return response.data;
+};
+
+// Market Price Observation API calls
+export const getMarketPrices = async (): Promise<MarketPriceObservation[]> => {
+  const response = await api.get<MarketPriceObservation[]>('/market-prices/');
+  return response.data;
+};
+
+export const createMarketPrice = async (marketPriceData: {
+  item: number;
+  observed_price: string;
+  source: 'self' | 'peer';
+  availability: 'available' | 'scarce' | 'disappeared';
+}): Promise<MarketPriceObservation> => {
+  const response = await api.post<MarketPriceObservation>('/market-prices/', marketPriceData);
+  return response.data;
+};
+
 // Sale API calls
 export const getSales = async (): Promise<Sale[]> => {
   const response = await api.get<Sale[]>('/sales/');
@@ -82,3 +114,4 @@ export const getDashboardSummary = async (): Promise<DashboardSummary> => {
   const response = await api.get<DashboardSummary>('/dashboard/summary/');
   return response.data;
 };
+
